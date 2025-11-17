@@ -73,8 +73,9 @@ class OnlineSalesRegisterCollector:
         total_vat = vat_20 + vat_10
         return total_vat
     
+    @staticmethod
     def get_telephone_number(telephone_number):
-        if telephone_number != int(telephone_number):
+        if not isinstance(telephone_number, int):
             raise ValueError('Необходимо ввести цифры')
         telephone_str = str(telephone_number)
         if len(telephone_str) > 10:
